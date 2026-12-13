@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Everyday Cart - a simple and friendly online shopping experience.">
+  <title>Everyday Cart | Smart Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Everyday Cart home">
+      <span class="brand-icon">e</span>
+      <span>everyday<span class="brand-green">cart</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#benefits">Why us?</a>
+    </nav>
+
+    <a class="cart-shortcut" href="#shopping-cart">
+      <span aria-hidden="true">🛍️</span>
+      <span>My Cart</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">A LITTLE JOY IN EVERY ORDER</span>
+        <h1>Everyday essentials,<br><span>made delightful.</span></h1>
+        <p>Discover useful finds for your home, work and everyday life. Simple shopping, happy living.</p>
+        <a class="primary-button" href="#shop">Explore the collection <span>→</span></a>
+        <div class="hero-note">✦ Thoughtful picks · Easy shopping · Happy everyday</div>
+      </div>
+      <div class="hero-sticker">
+        <span>GOOD</span>
+        <strong>FINDS</strong>
+        <span>GOOD DAYS ✦</span>
+      </div>
+    </section>
+
+    <section class="benefit-strip" id="benefits">
+      <div><span>🚚</span><p><strong>Easy delivery</strong><small>Simple delivery estimate</small></p></div>
+      <div><span>🌿</span><p><strong>Everyday essentials</strong><small>Useful things, thoughtfully picked</small></p></div>
+      <div><span>🔒</span><p><strong>Simple checkout</strong><small>Safe demo order preview</small></p></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE EVERYDAY COLLECTION</span>
+          <h2>Find your favourites</h2>
+          <p>Explore our handpicked everyday products.</p>
+        </div>
+        <span class="product-count" id="productCount">8 products</span>
+      </div>
+
+      <div class="shop-tools">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+        </label>
+        <label class="filter-label" for="categoryFilter">Category</label>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All products</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="no-results" id="noResults" hidden>No products found. Try another search.</p>
+    </section>
+
+    <section class="cart-section" id="shopping-cart">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR SHOPPING BAG</span>
+          <h2>Your cart</h2>
+          <p>Review your selected items and quantities.</p>
+        </div>
+        <span class="cart-section-count" id="cartSectionCount">0 items</span>
+      </div>
+
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems" aria-live="polite">
+          <div class="empty-cart">
+            <span>🛒</span>
+            <h3>Your cart is waiting!</h3>
+            <p>Add a few lovely finds to see them here.</p>
+            <a href="#shop" class="text-link">Explore products →</a>
+          </div>
+        </div>
+
+        <aside class="order-card">
+          <h3>Order summary</h3>
+          <div class="summary-line"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+          <div class="summary-line"><span>Delivery</span><strong id="delivery">₹0.00</strong></div>
+          <div class="free-delivery-note" id="deliveryNote">Add products to calculate delivery.</div>
+          <div class="summary-total"><span>Grand total</span><strong id="grandTotal">₹0.00</strong></div>
+          <button class="checkout-button" id="checkoutButton" disabled>Preview my order →</button>
+          <p class="demo-note">Demo checkout only. No payment is collected.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="god-blessing">
+        OM GANESHAYA NAMAHA | OM SAI RAM |
+        JAI DURGA MAA | OM NAMO VENKATESHAYA
+    </p>
+
+    <p>Created with God's blessings 🙏</p>
+
+    <p class="author-name">
+        App Created By: KANTIPUDI POOJA NAGA SIREESHA
+    </p>
+</footer>
+
+  <dialog class="checkout-dialog" id="checkoutDialog">
+    <div class="dialog-top">
+      <span class="eyebrow">ORDER PREVIEW</span>
+      <button class="close-dialog" id="closeDialog" aria-label="Close order preview">×</button>
+    </div>
+    <div class="success-mark">✓</div>
+    <h2>Your order looks lovely!</h2>
+    <p class="dialog-intro">This is a demonstration checkout. No payment has been made.</p>
+    <div class="dialog-items" id="dialogItems"></div>
+    <div class="dialog-total"><span>Subtotal</span><strong id="dialogSubtotal">₹0.00</strong></div>
+    <div class="dialog-total"><span>Delivery</span><strong id="dialogDelivery">₹0.00</strong></div>
+    <div class="dialog-total final"><span>Order total</span><strong id="dialogTotal">₹0.00</strong></div>
+    <button class="primary-button dialog-done" id="doneButton">Continue shopping</button>
+  </dialog>
+
+  <footer class="small-print">Product photographs are illustrative. This practice store does not accept real orders or payments.</footer>
+</body>
+</html>
